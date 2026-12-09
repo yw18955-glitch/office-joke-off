@@ -14,6 +14,10 @@ JOKE = "I added 'per my last email' to my email signature, so now even my apolog
 
 
 def main():
+    # Gate-check the joke before writing it, so a bad edit can never
+    # ship an invalid entry: 1-199 chars, exactly one sentence.
+    if not 1 <= len(JOKE) <= 199 or JOKE.count(".") != 1:
+        raise ValueError("joke must be one sentence of 1-199 characters")
     # Read the env var first so the program works on every driver:
     # on the process driver the env var holds the host directory and
     # /output does not exist; in the container /output is the fallback.
